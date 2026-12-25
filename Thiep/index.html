@@ -10,23 +10,26 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Pinyon+Script&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* Bảng màu: nền ngà ấm + đỏ rượu + vàng champagne */
+    /* Bảng màu theo thiệp cứng: nền hồng phấn + đỏ thẫm */
     color-scheme:only light;
-    --bg-1:#fdf9f4;
-    --bg-2:#f8f0e7;
-    --bg-3:#f3e8dc;
-    --wine:#5c1012;
-    --gold:#b8955a;
-    --gold-light:#ead3a2;
-    --gold-deep:#8a6a36;
-    --rose:#8e3b3b;
-    --text:#46292a;
-    --text-soft:#7a5f59;
-    --card-bg:rgba(255,255,255,0.7);
-    --card-border:rgba(184,149,90,0.4);
+    --bg-1:#fff7fa;
+    --bg-2:#fdeef4;
+    --bg-3:#fbe3ed;
+    --wine:#7f1822;           /* nền đỏ đậm: cánh cửa, thẻ nhạc, nhãn */
+    --crimson:#a91e2c;        /* chữ đỏ thẫm trên nền hồng */
+    --crimson-deep:#8c1822;
+    --line:#d28a9c;           /* đường kẻ, viền hồng */
+    --blush:#fbd3dc;          /* chữ, nét sáng trên nền đỏ */
+    --rose:#9a4552;
+    --text:#3f2a2f;
+    --text-soft:#7a5b63;
+    --card-bg:rgba(255,255,255,0.72);
+    --card-border:rgba(201,115,138,0.38);
+    --script:'Great Vibes',cursive;
+    --script-name:'Pinyon Script','Great Vibes',cursive; /* chữ viết tay dùng riêng cho tên cô dâu chú rể */
   }
 
   *{box-sizing:border-box;}
@@ -39,9 +42,17 @@
   }
 
   body{
+    font-variant-numeric:lining-nums; /* số cao đều nhau, không dùng kiểu số cũ (old-style) của Playfair */
     font-family:'Be Vietnam Pro', sans-serif;
     color:var(--text);
-    background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 45%,var(--bg-3) 100%);
+    /* Những vệt hồng loang nhẹ như nền giấy thiệp */
+    background:
+      radial-gradient(50% 12% at 12% 6%, rgba(250,196,214,0.55), transparent 100%),
+      radial-gradient(45% 10% at 92% 24%, rgba(246,186,206,0.42), transparent 100%),
+      radial-gradient(55% 12% at 8% 52%, rgba(250,200,218,0.4), transparent 100%),
+      radial-gradient(50% 12% at 94% 78%, rgba(246,190,208,0.45), transparent 100%),
+      radial-gradient(60% 12% at 20% 98%, rgba(250,196,214,0.5), transparent 100%),
+      linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 45%,var(--bg-3) 100%);
     min-height:100vh;
     position:relative;
   }
@@ -60,6 +71,17 @@
     width:100%;
     height:100%;
     z-index:0;
+    pointer-events:none;
+  }
+
+  /* Trái tim rơi: nằm trên nội dung, dưới nút nhạc và cổng mở thiệp */
+  #hearts-canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:30;
     pointer-events:none;
   }
 
@@ -101,14 +123,14 @@
   #gate.hidden .door-left{ transform:rotateY(-105deg); }
   #gate.hidden .door-right{ transform:rotateY(105deg); }
   /* Mỗi cánh giữ một nửa chữ 囍 */
-  .door-left{ background-image:radial-gradient(circle at 100% 50%, rgba(234,211,162,0.12), transparent 70%); }
-  .door-right{ background-image:radial-gradient(circle at 0% 50%, rgba(234,211,162,0.12), transparent 70%); }
+  .door-left{ background-image:radial-gradient(circle at 100% 50%, rgba(251,211,220,0.12), transparent 70%); }
+  .door-right{ background-image:radial-gradient(circle at 0% 50%, rgba(251,211,220,0.12), transparent 70%); }
   .door::before{
     content:"";
     position:absolute;
     top:12px;
     bottom:12px;
-    border:1px solid rgba(234,211,162,0.45);
+    border:1px solid rgba(251,211,220,0.45);
     pointer-events:none;
   }
   .door-left::before{ left:12px; right:0; border-right:none; border-radius:16px 0 0 16px; }
@@ -125,7 +147,7 @@
     font-size:clamp(96px,26vw,128px);
     line-height:1;
     text-align:center;
-    color:var(--gold-light);
+    color:var(--blush);
     transform:translateY(-50%);
   }
   .door-left .xi{ right:-0.5em; }
@@ -137,7 +159,7 @@
     width:100%;
     border:none;
     background:transparent;
-    color:#fdeee0;
+    color:#fff0f3;
     font-family:'Be Vietnam Pro',sans-serif;
     cursor:pointer;
     transition:opacity 0.4s ease;
@@ -148,20 +170,42 @@
     left:0;
     right:0;
   }
+  #openInviteBtn .gate-logo{
+    position:absolute;
+    left:50%;
+    bottom:calc(50% + 198px);
+    width:clamp(150px,46vw,210px);
+    height:auto;
+    transform:translateX(-50%);
+    pointer-events:none;
+  }
   #openInviteBtn .gate-title{
-    bottom:calc(50% + 126px);
+    bottom:calc(50% + 160px);
     font-family:'Playfair Display',serif;
-    font-style:italic;
-    font-size:clamp(28px,7vw,42px);
-    color:var(--gold-light);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--blush);
   }
   #openInviteBtn .gate-names{
-    bottom:calc(50% + 94px);
+    bottom:calc(50% + 78px);
+    font-family:var(--script-name);
+    font-size:clamp(24px,8vw,50px);
+    line-height:1.3;
+    white-space:nowrap;
+    color:#fff0f3;
+  }
+  #openInviteBtn .gate-date{
+    top:calc(50% + 82px);
+    font-family:'Playfair Display',serif;
+    font-weight:600;
     font-size:15px;
-    letter-spacing:1px;
+    letter-spacing:3px;
+    color:var(--blush);
   }
   #openInviteBtn .gate-hint{
-    top:calc(50% + 104px);
+    top:calc(50% + 124px);
     font-size:13px;
     letter-spacing:2px;
     text-transform:uppercase;
@@ -242,7 +286,7 @@
     border-radius:999px;
     appearance:none;
     -webkit-appearance:none;
-    background:linear-gradient(90deg,var(--gold-light) var(--progress),rgba(255,255,255,0.2) var(--progress));
+    background:linear-gradient(90deg,var(--blush) var(--progress),rgba(255,255,255,0.2) var(--progress));
     cursor:pointer;
   }
   #musicSeek::-webkit-slider-thumb{
@@ -250,14 +294,14 @@
     width:10px;
     height:10px;
     border-radius:50%;
-    background:var(--gold-light);
+    background:var(--blush);
   }
   #musicSeek::-moz-range-thumb{
     width:10px;
     height:10px;
     border:none;
     border-radius:50%;
-    background:var(--gold-light);
+    background:var(--blush);
   }
   .music-time{
     display:flex;
@@ -279,7 +323,7 @@
     width:48px;
     height:48px;
     border-radius:50%;
-    background:var(--gold-light);
+    background:var(--blush);
     color:var(--wine) !important;
   }
 
@@ -307,32 +351,45 @@
   .hero{
     padding-top:64px;
   }
+  .hero .invite-title{
+    margin:0 0 6px;
+    font-family:var(--script);
+    font-size:clamp(56px,17vw,88px);
+    line-height:1.1;
+    color:var(--crimson);
+  }
   .hero .greeting{
-    font-size:14px;
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    font-size:clamp(11.5px,3.3vw,14px);
     letter-spacing:2px;
     text-transform:uppercase;
-    color:var(--rose);
-    margin-bottom:10px;
+    color:var(--text);
+    margin-bottom:12px;
   }
   .hero .greeting > span{ display:inline-block; }
-  .hero .guest-name{
-    font-weight:700;
-    color:var(--gold-deep);
-  }
   .hero .names{
     /* Hai tên nằm trên một hàng, cỡ chữ co theo bề rộng màn hình */
     white-space:nowrap;
-    font-size:clamp(22px,7.6vw,46px);
+    font-family:var(--script-name);
+    font-style:normal;
+    font-weight:400;
+    font-size:clamp(25px,8.6vw,50px);
     line-height:1.3;
     padding:0 0.1em;
-    color:var(--wine);
+    color:var(--crimson);
   }
   .hero .amp{
     display:inline-block;
-    font-size:0.55em;
-    color:var(--gold);
-    margin:0 0.15em;
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-size:0.45em;
+    vertical-align:0.2em;
+    color:var(--crimson);
+    margin:0 0.3em;
   }
+  /* Trái tim giữa hai tên đập vài nhịp sau khi tên hiện ra */
+  .hero .names.fx-in .amp{ animation:heartbeat 1.1s ease-in-out 1.4s 3; }
+  @keyframes heartbeat{ 30%{ transform:scale(1.45); } }
   .hero-photo{
     max-width:440px;
     margin:30px auto 8px;
@@ -340,7 +397,7 @@
     background:var(--card-bg);
     border:1px solid var(--card-border);
     border-radius:50% 50% 24px 24px / 33.33% 33.33% 24px 24px;
-    box-shadow:0 14px 40px rgba(110,66,40,0.22);
+    box-shadow:0 14px 40px rgba(160,60,85,0.22);
   }
   .hero-photo img{
     display:block;
@@ -352,7 +409,7 @@
     width:70px;
     height:2px;
     margin:28px auto;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    background:linear-gradient(90deg,transparent,var(--line),transparent);
   }
 
   .story p{
@@ -379,7 +436,7 @@
   .countdown .num{
     font-size:28px;
     font-weight:700;
-    color:var(--wine);
+    color:var(--crimson);
     font-family:'Playfair Display',serif;
   }
   .countdown .label{
@@ -398,56 +455,94 @@
   #eventCards{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:10px;
+    gap:0 10px;
   }
+  /* Các hàng dùng chung nên hai thẻ luôn ngang hàng nhau dù tên dài ngắn khác nhau */
   .event-card{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+    display:grid;
+    grid-row:span 7;
+    grid-template-rows:subgrid;
+    justify-items:center;
+    align-items:start;
     min-width:0;
     background:var(--card-bg);
     border:1px solid var(--card-border);
     border-radius:20px;
     padding:22px 8px;
     text-align:center;
-    box-shadow:0 10px 30px rgba(110,66,40,0.12);
+    box-shadow:0 10px 30px rgba(160,60,85,0.12);
   }
   .event-card .tag{
     display:inline-block;
     font-size:12px;
     letter-spacing:2px;
     text-transform:uppercase;
-    color:var(--gold-light);
+    color:var(--blush);
     background:var(--wine);
     padding:5px 16px;
     border-radius:999px;
-    margin-bottom:14px;
-  }
-  .event-card h3{
-    font-size:clamp(18px,5vw,22px);
-    color:var(--text);
     margin-bottom:10px;
   }
-  .event-card .datetime{
-    font-size:13px;
-    font-weight:600;
-    color:var(--text-soft);
-  }
-  .event-card .date{
-    font-size:clamp(19px,5.4vw,24px);
-    font-weight:700;
-    color:var(--wine);
-    margin:2px 0;
-  }
-  .event-card .lunar{
-    font-size:12px;
-    color:var(--text-soft);
-    margin-bottom:14px;
+  .event-card h3{
+    font-family:var(--script);
+    font-style:normal;
+    font-weight:400;
+    font-size:clamp(21px,6.2vw,34px);
+    line-height:1.25;
+    color:var(--crimson);
+    margin-bottom:8px;
   }
   .event-card .venue{
-    font-size:clamp(12.5px,3.5vw,14.5px);
+    font-size:clamp(10.5px,3vw,13px);
+    line-height:1.55;
+    color:var(--text-soft);
+    margin-bottom:14px;
+    text-wrap:balance;
+  }
+  .event-card .venue strong{
+    display:block;
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    font-size:clamp(12px,3.5vw,15.5px);
+    letter-spacing:0.5px;
+    line-height:1.4;
+    text-transform:uppercase;
+    color:var(--crimson);
+    margin-bottom:4px;
+    text-wrap:balance;
+  }
+  .event-card .venue em{ display:block; font-style:normal; margin-bottom:2px; }
+  .event-card .venue .nb{ display:inline-block; }
+  .event-card .datetime{
+    font-size:clamp(10.5px,3.1vw,13px);
+    font-weight:600;
     line-height:1.6;
-    margin-bottom:16px;
+    color:var(--text);
+    text-wrap:balance;
+  }
+  .event-card .datetime b{
+    display:block;
+    font-size:0.92em;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+  }
+  .event-card .date{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(15px,4.5vw,24px);
+    font-weight:700;
+    white-space:nowrap;
+    color:var(--crimson);
+    margin:4px 0 2px;
+  }
+  .event-card .date i{ font-style:normal; font-weight:500; margin:0 0.22em; color:var(--line); }
+  .event-card .lunar{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(10.5px,3vw,12.5px);
+    line-height:1.5;
+    color:var(--text-soft);
+    margin-bottom:14px;
     text-wrap:balance;
   }
   .map-link{
@@ -465,25 +560,25 @@
     border-radius:999px;
     transition:background 0.2s ease;
   }
-  .map-link:hover{ background:rgba(184,149,90,0.14); }
+  .map-link:hover{ background:rgba(201,115,138,0.14); }
 
   /* ---------- Phông nền hai gia đình ---------- */
   .families-card{
     position:relative;
     padding:34px 14px 56px;
     border-radius:22px;
-    border:1px solid var(--gold);
-    color:#fdeee0;
+    border:1px solid var(--line);
+    color:#fff0f3;
     background:
-      radial-gradient(circle at 50% 0%, rgba(234,211,162,0.1), transparent 55%),
-      linear-gradient(160deg,#661416,#5c1012 55%,#4a0c0e);
-    box-shadow:0 16px 40px rgba(92,16,18,0.3);
+      radial-gradient(circle at 50% 0%, rgba(251,211,220,0.1), transparent 55%),
+      linear-gradient(160deg,#8a1c27,#7f1822 55%,#66111b);
+    box-shadow:0 16px 40px rgba(127,24,34,0.3);
   }
   .families-card::before{
     content:"";
     position:absolute;
     inset:7px;
-    border:1px solid rgba(243,217,139,0.45);
+    border:1px solid rgba(251,211,220,0.45);
     border-radius:16px;
     pointer-events:none;
   }
@@ -492,7 +587,7 @@
     width:54px;
     height:54px;
     pointer-events:none;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23f3d98b' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 52V18C4 10 10 4 18 4h34'/%3E%3Cpath d='M10 40c0-15 10-28 28-30'/%3E%3Cpath d='M13 13c9 0 14 4 14 11-7 1-13-3-14-11z'/%3E%3Ccircle cx='44' cy='10' r='2'/%3E%3Ccircle cx='10' cy='46' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23fbd3dc' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 52V18C4 10 10 4 18 4h34'/%3E%3Cpath d='M10 40c0-15 10-28 28-30'/%3E%3Cpath d='M13 13c9 0 14 4 14 11-7 1-13-3-14-11z'/%3E%3Ccircle cx='44' cy='10' r='2'/%3E%3Ccircle cx='10' cy='46' r='2'/%3E%3C/svg%3E") center/contain no-repeat;
   }
   .corner.tl{ top:11px; left:11px; }
   .corner.tr{ top:11px; right:11px; transform:scaleX(-1); }
@@ -505,13 +600,13 @@
     display:grid;
     place-items:center;
     border-radius:50%;
-    border:1px solid var(--gold-light);
-    color:var(--gold-light);
+    border:1px solid var(--blush);
+    color:var(--blush);
     font-size:32px;
     line-height:1;
   }
   .families-card .section-title{
-    color:var(--gold-light);
+    color:var(--blush);
     margin-bottom:6px;
   }
   .families{
@@ -521,7 +616,7 @@
   /* Hai cột dùng chung các hàng (tên nhà, bố mẹ, con) nên hai bên luôn ngang nhau */
   .families .fam{
     display:grid;
-    grid-row:span 6;
+    grid-row:span 7;
     grid-template-rows:subgrid;
     padding:0 4px;
     border-left:1px solid transparent; /* hai cột rộng bằng nhau */
@@ -534,7 +629,7 @@
     height:auto;
     margin:0 auto 14px;
     padding:4px;
-    border:1px solid var(--gold-light);
+    border:1px solid var(--blush);
     border-radius:50% 50% 14px 14px / 37.5% 37.5% 14px 14px;
   }
   .families .child small{
@@ -547,20 +642,31 @@
   }
   .families .child strong{
     display:block;
-    font-family:'Playfair Display',serif;
-    font-style:italic;
-    font-weight:600;
-    font-size:clamp(13.5px,4.3vw,22px);
+    font-family:var(--script-name);
+    font-style:normal;
+    font-weight:400;
+    font-size:clamp(13px,4.5vw,25px);
     line-height:1.4;
-    color:var(--gold-light);
+    color:var(--blush);
     text-wrap:balance;
   }
-  .families .fam + .fam{ border-left-color:rgba(243,217,139,0.4); }
+  /* Địa chỉ nhà, hai dòng như trên thiệp */
+  .families .addr{
+    padding-top:2px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(10px,2.9vw,12px);
+    line-height:1.6;
+    color:var(--blush);
+    opacity:0.85;
+  }
+  .families .addr span{ display:block; }
+  .families .fam + .fam{ border-left-color:rgba(251,211,220,0.4); }
   .families .fam h4{
     font-size:13px;
     letter-spacing:2px;
     text-transform:uppercase;
-    color:var(--gold-light);
+    color:var(--blush);
     margin-bottom:10px;
   }
   /* "Ông" và "Bà" nằm ở cột riêng nên thẳng hàng với nhau, họ tên cũng vậy */
@@ -593,7 +699,7 @@
       letter-spacing:2px;
       line-height:1.6;
       text-transform:uppercase;
-      color:var(--gold-light);
+      color:var(--blush);
       opacity:0.75;
     }
     .families .parents .name{
@@ -608,29 +714,313 @@
     border:1px solid var(--card-border);
     border-radius:20px;
     padding:28px 20px;
-    box-shadow:0 10px 30px rgba(110,66,40,0.12);
+    box-shadow:0 10px 30px rgba(160,60,85,0.12);
   }
-  .rsvp-box iframe{
-    width:100%;
-    border:none;
-    border-radius:12px;
-    min-height:620px;
-  }
-  .rsvp-fallback a{
-    display:inline-block;
-    margin-top:10px;
-    font-weight:600;
-    color:var(--gold-light);
-    background:var(--wine);
-    padding:13px 30px;
-    border-radius:999px;
-    text-decoration:none;
-  }
-  .rsvp-fallback p{
-    color:var(--text-soft);
+  .rsvp-intro{
+    margin:0 0 20px;
     font-size:14.5px;
     line-height:1.7;
+    color:var(--text-soft);
   }
+  #rsvpForm{
+    display:grid;
+    gap:12px;
+    text-align:left;
+    color-scheme:light;
+  }
+  .field{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:13px 20px;
+    font:inherit;
+    font-size:16px; /* 16px để điện thoại không tự phóng to khi chạm vào ô */
+    line-height:1.4;
+    color:var(--crimson-deep);
+    background:rgba(255,255,255,0.7);
+    border:1.5px solid var(--crimson);
+    border-radius:999px;
+    outline:none;
+    transition:box-shadow 0.2s ease, background 0.2s ease;
+  }
+  textarea.field{
+    min-height:112px;
+    resize:vertical;
+    border-radius:22px;
+  }
+  .field::placeholder{ color:#c58a98; opacity:1; }
+  .field:focus{
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(169,30,44,0.16);
+  }
+  select.field{
+    appearance:none;
+    -webkit-appearance:none;
+    padding-right:46px;
+    cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a91e2c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 20px center;
+  }
+  select.field:invalid{ color:#c58a98; }
+  select.field option{ color:var(--text); }
+  select.field:disabled{ opacity:0.5; cursor:not-allowed; }
+  .field.invalid{ border-color:#d6001c; box-shadow:0 0 0 3px rgba(214,0,28,0.14); }
+  #rsvpForm .hp{
+    position:absolute;
+    left:-9999px;
+    width:1px;
+    height:1px;
+    opacity:0;
+  }
+  .rsvp-status{
+    min-height:1.2em;
+    margin:0 4px;
+    font-size:14px;
+    line-height:1.6;
+    text-align:center;
+    color:var(--text-soft);
+  }
+  .rsvp-status.error{ color:#c4001a; }
+  .rsvp-status.ok{ color:var(--crimson-deep); font-weight:600; }
+  .rsvp-status a{ color:inherit; text-decoration:underline; }
+  .btn{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:14px 20px;
+    font-family:inherit;
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn:disabled{ opacity:0.6; cursor:wait; }
+  .btn-outline{
+    color:var(--crimson);
+    background:transparent;
+    border:1.5px solid var(--crimson);
+  }
+  .btn-outline:hover:not(:disabled){ background:var(--crimson); color:#fff0f3; }
+  .btn-solid{
+    color:#fff0f3;
+    background:var(--crimson-deep);
+    border:1.5px solid var(--crimson-deep);
+  }
+  .btn-solid:hover{ background:var(--wine); }
+
+  /* ---------- Lời chúc ---------- */
+  .wishes{
+    max-width:460px;
+    margin:0 auto;
+    text-align:left;
+  }
+  .wishes-count{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin:0 0 6px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--rose);
+  }
+  .wishes-count::before,
+  .wishes-count::after{
+    content:"";
+    width:clamp(28px,12vw,60px);
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--line));
+  }
+  .wishes-count::after{ transform:scaleX(-1); }
+  .wishes-count b{ font-weight:700; color:var(--crimson); }
+  #wishesList{
+    box-sizing:border-box;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin:0;
+    padding:16px 10px 28px;
+    /* Chiều cao tối đa do script tính: vừa đủ 5 lời chúc, nhiều hơn thì kéo lên xuống */
+    max-height:85vh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:var(--crimson) rgba(201,115,138,0.22);
+    /* Hai đầu danh sách mờ dần cho mềm mắt */
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+    mask-image:linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+  }
+  #wishesList::-webkit-scrollbar{ width:8px; }
+  #wishesList::-webkit-scrollbar-track{ background:rgba(201,115,138,0.22); border-radius:8px; }
+  #wishesList::-webkit-scrollbar-thumb{ background:var(--crimson); border-radius:8px; }
+  .wishes-more{
+    margin:4px 0 0;
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--rose);
+  }
+  .wishes-more span{ display:inline-block; animation:nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge{ 50%{ transform:translateY(4px); } }
+  .wish{
+    position:relative;
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:14px;
+    align-items:start;
+    padding:15px 18px 17px 15px;
+    background:rgba(255,255,255,0.82);
+    border:1px solid var(--card-border);
+    border-radius:20px 20px 20px 6px;
+    box-shadow:0 6px 18px rgba(160,60,85,0.10);
+  }
+  .wish::after{
+    content:"♥";
+    position:absolute;
+    right:14px;
+    bottom:8px;
+    font-size:11px;
+    color:rgba(201,115,138,0.45);
+  }
+  .wish-avatar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:21px;
+    line-height:1;
+    color:#fff;
+    background:linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow:0 4px 10px rgba(160,40,60,0.25), inset 0 0 0 2px rgba(255,255,255,0.45);
+  }
+  .wish-main{ min-width:0; }
+  .wish-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .wish b{
+    font-family:'Playfair Display',serif;
+    font-size:16px;
+    font-weight:700;
+    line-height:1.35;
+    color:var(--crimson-deep);
+    overflow-wrap:anywhere;
+  }
+  .wish time{
+    flex:none;
+    font-size:11.5px;
+    letter-spacing:0.5px;
+    color:var(--text-soft);
+    opacity:0.8;
+  }
+  .wish p{
+    margin:5px 0 0;
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--text);
+    white-space:pre-line;
+    overflow-wrap:anywhere;
+  }
+  .wish.fresh{ animation:fxUp 0.7s ease backwards; }
+  /* Lần đầu cuộn tới thì các lời chúc hiện lần lượt */
+  .wishes.fx-in .wish.enter{ animation:fxUp 0.7s cubic-bezier(0.2,0.7,0.3,1) calc(0.25s + var(--i) * 0.09s) backwards; }
+  .wishes-note{
+    padding:26px 20px;
+    text-align:center;
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--text-soft);
+    background:rgba(255,255,255,0.6);
+    border:1px dashed var(--card-border);
+    border-radius:20px;
+  }
+
+  /* ---------- Cửa sổ mừng cưới (mã QR) ---------- */
+  #giftModal{
+    position:fixed;
+    inset:0;
+    z-index:70;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    background:rgba(63,16,22,0.66);
+    animation:lbFade 0.3s ease;
+  }
+  .gift-card{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--bg-1);
+    border-radius:22px;
+    box-shadow:0 24px 60px rgba(40,6,12,0.45);
+    animation:giftPop 0.4s cubic-bezier(0.2,0.8,0.3,1);
+  }
+  @keyframes giftPop{ from{ opacity:0; transform:translateY(24px) scale(0.96); } }
+  .gift-photo{
+    display:block;
+    width:100%;
+    height:clamp(120px,24vh,190px);
+    object-fit:cover;
+    object-position:50% 22%;
+  }
+  #giftClose{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.7);
+    background:rgba(127,24,34,0.55);
+    color:#fff;
+    font-size:26px;
+    line-height:1;
+    cursor:pointer;
+  }
+  .gift-body{ padding:18px 22px 22px; text-align:center; }
+  .gift-title{
+    margin:0;
+    font-family:var(--script);
+    font-size:34px;
+    line-height:1.2;
+    color:var(--crimson);
+  }
+  .gift-note{
+    margin:6px 0 14px;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--text-soft);
+  }
+  .gift-qr{
+    width:min(100%,230px);
+    margin:0 auto 14px;
+    padding:6px;
+    background:#fff;
+    border:1.5px solid var(--crimson);
+    border-radius:16px;
+  }
+  .gift-qr img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .gift-body .btn{ padding:12px 20px; font-size:14px; }
 
   /* ---------- Album ảnh ---------- */
   section.album{
@@ -679,12 +1069,12 @@
   .album-block.big-left .album-item:first-child,
   .album-block.big-right .album-item:first-child{ aspect-ratio:auto; }
   /* Ảnh nổi bật: viền vàng mảnh bên trong */
-  .album-item.featured{ box-shadow:0 10px 26px rgba(92,42,30,0.18); }
+  .album-item.featured{ box-shadow:0 10px 26px rgba(160,50,80,0.2); }
   .album-item.featured::after{
     content:"";
     position:absolute;
     inset:7px;
-    border:1px solid rgba(234,211,162,0.95);
+    border:1px solid rgba(251,211,220,0.95);
     border-radius:9px;
     pointer-events:none;
   }
@@ -715,9 +1105,9 @@
     width:44px;
     height:44px;
     border-radius:50%;
-    border:1px solid rgba(234,211,162,0.45);
-    background:rgba(92,16,18,0.7);
-    color:var(--gold-light);
+    border:1px solid rgba(251,211,220,0.45);
+    background:rgba(127,24,34,0.75);
+    color:var(--blush);
     font-size:26px;
     line-height:1;
     cursor:pointer;
@@ -733,24 +1123,60 @@
     text-align:center;
     font-size:13px;
     letter-spacing:2px;
-    color:var(--gold-light);
+    color:var(--blush);
   }
 
-  footer > span{ display:inline-block; } /* màn hẹp thì xuống dòng theo từng câu */
   footer{
     text-align:center;
     padding:30px 24px 10px;
-    font-size:13px;
-    color:var(--text-soft);
   }
-  footer .heart{
-    color:var(--rose);
+  footer .thanks{
+    margin:0;
+    font-size:clamp(13.5px,3.8vw,16px);
+    line-height:1.8;
+    color:var(--text);
+  }
+  footer .thanks > span{ display:inline-block; } /* màn hẹp thì xuống dòng theo từng câu */
+  footer .monogram{
+    display:block;
+    width:clamp(190px,58vw,250px);
+    height:auto;
+    margin:22px auto 0;
+  }
+  footer .signoff{
+    margin:10px 0 0;
+    font-family:var(--script);
+    font-size:clamp(34px,9.6vw,44px);
+    line-height:1.2;
+    color:var(--crimson);
   }
 
   section h2.section-title{
-    font-size:26px;
-    margin-bottom:22px;
-    color:var(--wine);
+    font-family:var(--script);
+    font-style:normal;
+    font-weight:400;
+    font-size:clamp(34px,9.6vw,46px);
+    line-height:1.2;
+    margin-bottom:18px;
+    color:var(--crimson);
+  }
+  .section-sub{
+    max-width:30em;
+    margin:-6px auto 20px;
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:clamp(10.5px,3vw,12.5px);
+    letter-spacing:1.5px;
+    line-height:1.7;
+    text-transform:uppercase;
+    color:var(--text-soft);
+    text-wrap:balance;
+  }
+  .section-script{
+    margin:-8px 0 18px;
+    font-family:var(--script);
+    font-size:clamp(24px,6.6vw,30px);
+    color:var(--crimson);
   }
 
   @media (min-width:640px){
@@ -779,15 +1205,13 @@
   @keyframes fxZoom{ from{ opacity:0; transform:scale(var(--fx-small)); } }
   @keyframes fxSpin{ from{ opacity:0; transform:scale(0.3) rotate(-180deg); } }
   @keyframes fxLine{ from{ opacity:0; transform:scaleX(0); } }
-  /* Trái tim cuối trang đập vài nhịp */
-  footer .fx-in .heart{ display:inline-block; animation:heartbeat 1.1s ease-in-out 1s 3; }
-  @keyframes heartbeat{ 30%{ transform:scale(1.4); } }
 
   @media (prefers-reduced-motion: reduce){
     /* Máy tắt hiệu ứng: vẫn chuyển động nhưng ngắn và nhẹ hơn, không xoay */
     :root{ --fx-rise:22px; --fx-side:28px; --fx-small:0.9; }
     [data-fx="spin"].fx-in{ animation-name:fxZoom; }
     #openInviteBtn .gate-hint,
+    .wishes-more span{ animation:none; }
     #musicPlayer.playing #musicToggle svg{ animation:none; }
     #invitation{ transition:none; }
     /* Album: chỉ hiện mờ dần, không trượt và không phóng to */
@@ -802,6 +1226,7 @@
 <body>
 
 <canvas id="stars-canvas" aria-hidden="true"></canvas>
+<canvas id="hearts-canvas" aria-hidden="true"></canvas>
 
 <div id="gate">
   <div class="door door-left" aria-hidden="true">
@@ -813,8 +1238,10 @@
     <span class="xi">囍</span>
   </div>
   <button id="openInviteBtn" type="button">
-    <span class="gate-title">Thiệp Mời Cưới</span>
-    <span class="gate-names">Mạnh Thìn &amp; Ánh Dương</span>
+    <img class="gate-logo" src="images/logo-sang.png" width="676" height="232" alt="Thìn &amp; Dương">
+    <span class="gate-title">Wedding Invitation</span>
+    <span class="gate-names">Mạnh Thìn ♥ Ánh Dương</span>
+    <span class="gate-date" id="gateDate">16 &amp; 17 . 01 . 2027</span>
     <span class="gate-hint">Chạm để mở thiệp</span>
   </button>
 </div>
@@ -845,13 +1272,16 @@
   <div id="lbCount"></div>
 </div>
 
+<div id="giftModal" role="dialog" aria-modal="true" aria-label="Gửi quà mừng cưới" hidden></div>
+
 <main id="invitation">
 
   <section class="hero">
-    <div class="greeting" id="greetingLine"><span>Kính mời quý khách</span> <span>tới tham dự lễ cưới của</span></div>
-    <h1 class="names">
+    <p class="invite-title">Thiệp Mời</p>
+    <div class="greeting" id="greetingLine"><span>Trân trọng kính mời quý khách</span> <span>tới tham dự lễ cưới của</span></div>
+    <h1 class="names" aria-label="Mạnh Thìn và Ánh Dương">
       Mạnh Thìn
-      <span class="amp">&amp;</span>
+      <span class="amp" aria-hidden="true">♥</span>
       Ánh Dương
     </h1>
     <figure class="hero-photo">
@@ -896,6 +1326,7 @@
 
   <section class="events">
     <h2 class="section-title">Thời gian &amp; Địa điểm</h2>
+    <p class="section-sub">Tới dự buổi tiệc chung vui cùng gia đình chúng tôi tại</p>
     <div id="eventCards"></div>
   </section>
 
@@ -910,11 +1341,22 @@
 
   <section class="rsvp-section">
     <h2 class="section-title">Xác nhận tham dự</h2>
+    <p class="section-script">Rất hân hạnh được đón tiếp!</p>
     <div class="rsvp-box" id="rsvpBox"></div>
   </section>
 
+  <div class="divider"></div>
+
+  <section class="wishes-section">
+    <h2 class="section-title">Lời chúc yêu thương</h2>
+    <p class="section-sub">Những lời nhắn từ người thân yêu</p>
+    <div class="wishes"><p class="wishes-count" id="wishesCount" hidden></p><ul id="wishesList" aria-label="Lời chúc gửi đến cô dâu chú rể"></ul><p class="wishes-more" id="wishesMore" hidden>Kéo xuống để xem thêm <span aria-hidden="true">↓</span></p></div>
+  </section>
+
   <footer>
-    <span>Trân trọng kính mời <span class="heart">♥</span></span> <span>Rất hân hạnh được đón tiếp Quý khách</span>
+    <p class="thanks"><span>Sự hiện diện của quý khách</span> <span>là niềm vinh hạnh cho gia đình chúng tôi!</span></p>
+    <p class="signoff">Trân trọng kính mời!</p>
+    <img class="monogram" src="images/logo-do.png" width="676" height="232" alt="Thìn &amp; Dương" loading="lazy">
   </footer>
 
 </main>
@@ -945,15 +1387,18 @@ const CONFIG = {
     { layout: "big-right", photos: ["13", "14", "15"] }
   ],
 
+  // address: mỗi phần tử là một dòng, như trên thiệp cứng
   groomFamily: {
     label: "Nhà Trai",
     father: "Ông Nguyễn Văn Cửu",
-    mother: "Bà Bùi Thị Bền"
+    mother: "Bà Bùi Thị Bền",
+    address: ["Kim Sen, P. Mạo Khê", "TP. Quảng Ninh"]
   },
   brideFamily: {
     label: "Nhà Gái",
     father: "Ông Vũ Tấn Lực",
-    mother: "Bà Nguyễn Thị Xuân Hương"
+    mother: "Bà Nguyễn Thị Xuân Hương",
+    address: ["Xuân Cầm, P. Mạo Khê", "TP. Quảng Ninh"]
   },
 
   // Để trống love story để site tự viết đoạn mặc định đơn giản
@@ -970,25 +1415,43 @@ const CONFIG = {
       tag: "Nhà Gái",
       title: "Lễ Vu Quy",
       isoDateTime: "2027-01-16T10:00:00+07:00",
-      lunarDate: "Ngày 09/12 Âm lịch",
+      lunarDate: "(Tức ngày 09 tháng 12 năm Bính Ngọ)",
       venueName: "Nhà văn hóa khu Xuân Cầm",
-      venueAddress: "Trung tâm VHTDTT phường Xuân Sơn (cũ)"
+      venueNote: "(Bên cạnh khách sạn Sông Cầm)",
+      venueAddress: "Xuân Cầm, P. Mạo Khê, TP. Quảng Ninh"
     },
     {
       tag: "Nhà Trai",
       title: "Lễ Thành Hôn",
       isoDateTime: "2027-01-17T10:00:00+07:00",
-      lunarDate: "Ngày 10/12 Âm lịch",
-      venueName: "Hội trường khu Đô thị mới Kim Sen",
-      venueAddress: ""
+      lunarDate: "(Tức ngày 10 tháng 12 năm Bính Ngọ)",
+      venueName: "Nhà văn hóa khu Đô thị Kim Sơn",
+      venueNote: "",
+      venueAddress: "Kim Sen, P. Mạo Khê, TP. Quảng Ninh"
     }
   ],
 
-  // Dán link NHÚNG (embed) của Google Form ở đây sau khi tạo form, dạng:
-  // https://docs.google.com/forms/d/e/XXXXXXXX/viewform?embedded=true
-  // Nếu để trống, trang sẽ hiện nút dẫn thẳng tới GOOGLE_FORM_URL.
-  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/1FAIpQLScxZ4Mgbeyr2VktcjNVPLvtyCNIVKXwlso8bNyvskQ_c2ANog/viewform?embedded=true",
-  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScxZ4Mgbeyr2VktcjNVPLvtyCNIVKXwlso8bNyvskQ_c2ANog/viewform"
+  // Form xác nhận tham dự: khách điền ngay trên thiệp, câu trả lời được gửi thẳng vào Google Form này
+  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScxZ4Mgbeyr2VktcjNVPLvtyCNIVKXwlso8bNyvskQ_c2ANog/viewform",
+  // Mã của từng câu hỏi trong Google Form (nếu sửa/thêm câu hỏi thì phải cập nhật lại mã tương ứng)
+  rsvpEntries: {
+    name:   "entry.107018228",   // Họ và tên
+    attend: "entry.2043413",     // Bạn có tham dự không?
+    guests: "entry.1677880101",  // Số người đi cùng (tính cả bạn)
+    wish:   "entry.1396053531"   // Lời chúc gửi đến cô dâu chú rể
+  },
+  // ID của Google Trang tính chứa câu trả lời (để hiện lời chúc lên thiệp).
+  // Link dạng https://docs.google.com/spreadsheets/d/<ID>/edit  -> dán phần <ID> vào đây.
+  // Trang tính phải để chế độ "Bất kỳ ai có đường liên kết đều xem được". Để trống thì chưa hiện lời chúc của khách.
+  wishesSheetId: "1qicjI14jvpXOoeRC9Vy7penCrGxyJYEL3UciExStZ4M",
+  // Mã QR mừng cưới
+  gift: {
+    qrImage: "images/qr-mung-cuoi.png",
+    photo: "images/album/01.jpg",
+    accountName: "VU ANH DUONG",
+    accountNumber: "8003205238421",
+    bank: "Agribank – Chi nhánh Tây Quảng Ninh"
+  }
 };
 /* ========================= HẾT PHẦN CẤU HÌNH ========================= */
 
@@ -1006,20 +1469,19 @@ function formatEventDate(iso){
   const parts = fmt.formatToParts(d).reduce((acc,p)=>{ acc[p.type]=p.value; return acc; }, {});
   const weekdayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Ho_Chi_Minh", weekday: "long" });
   const wIndex = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].indexOf(weekdayFmt.format(d));
-  return `${weekdays[wIndex]}, ${parts.hour}:${parts.minute} - ${parts.day}/${parts.month}/${parts.year}`;
+  return { weekday: weekdays[wIndex], hour: parts.hour, minute: parts.minute, day: parts.day, month: parts.month, year: parts.year };
 }
 
-function buildGreeting(){
-  const params = new URLSearchParams(window.location.search);
-  const guest = params.get("khach");
-  const line = document.getElementById("greetingLine");
-  let who = "quý khách";
-  if (guest && guest.trim()){
-    const name = decodeURIComponent(guest.trim()).replace(/_/g, " ");
-    who = `<span class="guest-name">${escapeHtml(name)}</span>`;
-  }
-  // Hai cụm riêng để màn hình hẹp xuống dòng đúng chỗ
-  line.innerHTML = `<span>Kính mời ${who}</span> <span>tới tham dự lễ cưới của</span>`;
+// Dòng ngày dưới tên ở cổng mở thiệp, lấy từ các lễ trong CONFIG: "16 & 17 . 01 . 2027"
+function buildGateDate(){
+  const el = document.getElementById("gateDate");
+  const dates = CONFIG.events.map(ev => formatEventDate(ev.isoDateTime))
+    .sort((a, b) => (a.year + a.month + a.day).localeCompare(b.year + b.month + b.day));
+  if (!dates.length) return;
+  const sameMonth = dates.every(d => d.month === dates[0].month && d.year === dates[0].year);
+  el.textContent = sameMonth
+    ? `${[...new Set(dates.map(d => d.day))].join(" & ")} . ${dates[0].month} . ${dates[0].year}`
+    : dates.map(d => `${d.day} . ${d.month} . ${d.year}`).join("  –  ");
 }
 
 function escapeHtml(str){
@@ -1043,17 +1505,19 @@ function buildEvents(){
   const container = document.getElementById("eventCards");
   container.innerHTML = CONFIG.events.map(ev => {
     const mapQuery = encodeURIComponent(`${ev.venueName}${ev.venueAddress ? ", " + ev.venueAddress : ""}`);
-    const [dayTime, date] = formatEventDate(ev.isoDateTime).split(" - ");
+    const t = formatEventDate(ev.isoDateTime);
     return `
       <div class="event-card">
         <span class="tag">${escapeHtml(ev.tag)}</span>
         <h3>${escapeHtml(ev.title)}</h3>
-        <div class="datetime">${dayTime}</div>
-        <div class="date">${date}</div>
-        <div class="lunar">${escapeHtml(ev.lunarDate)}</div>
         <div class="venue">
-          ${escapeHtml(ev.venueName).replace("Đô thị", "Đô&nbsp;thị")}${ev.venueAddress ? "<br>" + escapeHtml(ev.venueAddress) : ""}
+          <strong>${escapeHtml(ev.venueName).replace("Đô thị", "Đô&nbsp;thị")}</strong>
+          ${ev.venueNote ? `<em>${escapeHtml(ev.venueNote)}</em>` : ""}
+          ${ev.venueAddress ? `<span>${ev.venueAddress.split(",").map((part, i, all) => `<span class="nb">${escapeHtml(part.trim())}${i < all.length - 1 ? "," : ""}</span>`).join(" ")}</span>` : ""}
         </div>
+        <div class="datetime">Vào lúc ${t.hour} giờ ${t.minute} phút<b>${t.weekday}</b></div>
+        <div class="date">${t.day}<i>|</i>${t.month}<i>|</i>${t.year}</div>
+        <div class="lunar">${escapeHtml(ev.lunarDate).replace(/(ngày|tháng|năm) /g, "$1&nbsp;").replace("Bính Ngọ", "Bính&nbsp;Ngọ")}</div>
         <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${mapQuery}">📍 Xem bản đồ</a>
       </div>`;
   }).join("");
@@ -1069,6 +1533,7 @@ function buildFamilies(){
     <div class="fam">
       <h4>${escapeHtml(family.label)}</h4>
       <div class="parents">${parent(family.father)}${parent(family.mother)}</div>
+      <div class="addr">${(family.address || []).map(line => `<span>${escapeHtml(line)}</span>`).join("")}</div>
       <div class="child">
         <img src="${photo}" width="600" height="800" loading="lazy" alt="${escapeHtml(childName)}">
         <small>${childLabel}</small>
@@ -1187,22 +1652,277 @@ function setupLightbox(names, items){
   }, { passive: true });
 }
 
+/* ---------- Xác nhận tham dự, lời chúc, mừng cưới ---------- */
+const RSVP_YES = "Có, mình sẽ đến";            // đúng chữ của lựa chọn trong Google Form
+const RSVP_NO = "Rất tiếc, mình không đến được";
+// "Khách của ai" được ghi vào cuối họ tên, vd "Nguyễn Văn A (khách cô dâu)"; khi hiện lời chúc thì bỏ phần này đi
+const SIDE_TAG = /\s*\(khách (?:cô dâu|chú rể)\)\s*$/i;
+const wishState = { items: [], loaded: false, failed: false };
+
 function buildRsvp(){
   const el = document.getElementById("rsvpBox");
-  if (CONFIG.googleFormEmbedUrl && CONFIG.googleFormEmbedUrl.trim()){
-    el.innerHTML = `<iframe src="${CONFIG.googleFormEmbedUrl}" loading="lazy">Đang tải…</iframe>`;
-  } else if (CONFIG.googleFormUrl && CONFIG.googleFormUrl.trim()){
-    el.innerHTML = `
-      <div class="rsvp-fallback">
-        <p>Vui lòng xác nhận tham dự giúp chúng mình qua form bên dưới nhé 💌</p>
-        <a href="${CONFIG.googleFormUrl}" target="_blank" rel="noopener">Xác nhận tham dự</a>
-      </div>`;
-  } else {
-    el.innerHTML = `
-      <div class="rsvp-fallback">
-        <p>Form xác nhận tham dự sẽ sớm được cập nhật. Rất mong được đón tiếp Quý khách!</p>
-      </div>`;
+  const guestOptions = [1,2,3,4,5,6].map(n => `<option value="${n}">${n} người${n === 1 ? " (chỉ mình bạn)" : ""}</option>`).join("");
+  el.innerHTML = `
+    <p class="rsvp-intro">Hãy xác nhận sự có mặt của bạn trước để gia đình chúng mình chuẩn bị đón tiếp chu đáo nhất.<br>Trân trọng!</p>
+    <form id="rsvpForm" novalidate>
+      <input class="field" type="text" name="name" placeholder="Họ và tên của bạn" maxlength="80" autocomplete="name" aria-label="Họ và tên của bạn">
+      <textarea class="field" name="wish" rows="4" maxlength="500" placeholder="Gửi lời nhắn đến cô dâu chú rể" aria-label="Lời nhắn gửi cô dâu chú rể"></textarea>
+      <select class="field" name="attend" required aria-label="Bạn sẽ đến chứ?">
+        <option value="" disabled selected>Bạn sẽ đến chứ?</option>
+        <option value="${RSVP_YES}">Mình chắc chắn sẽ đến</option>
+        <option value="${RSVP_NO}">Xin lỗi, mình bận mất rồi!</option>
+      </select>
+      <select class="field" name="guests" required aria-label="Số người tham dự">
+        <option value="" disabled selected>Tổng số người tham dự?</option>
+        ${guestOptions}
+        <option value="7+">Từ 7 người trở lên</option>
+      </select>
+      <select class="field" name="side" required aria-label="Bạn là khách mời của ai?">
+        <option value="" disabled selected>Bạn là khách mời của ai?</option>
+        <option value="khách cô dâu">Khách mời cô dâu</option>
+        <option value="khách chú rể">Khách mời chú rể</option>
+      </select>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+      <button class="btn btn-outline" type="submit" id="rsvpSubmit">Gửi lời nhắn &amp; xác nhận</button>
+      <button class="btn btn-solid" type="button" id="giftOpen">Gửi quà mừng cưới</button>
+    </form>`;
+
+  const form = document.getElementById("rsvpForm");
+  const status = document.getElementById("rsvpStatus");
+  const submit = document.getElementById("rsvpSubmit");
+  const { name, wish, attend, guests, side } = form.elements;
+  const say = (html, kind) => { status.className = "rsvp-status" + (kind ? " " + kind : ""); status.innerHTML = html; };
+  const invalid = (field, msg) => { field.classList.add("invalid"); say(msg, "error"); field.focus(); };
+  form.addEventListener("input", e => e.target.classList.remove("invalid"));
+
+  // Không đến được thì không cần hỏi số người
+  attend.addEventListener("change", () => {
+    guests.disabled = attend.value === RSVP_NO;
+    if (guests.disabled) guests.selectedIndex = 0;
+    guests.classList.remove("invalid");
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.elements.website.value) return; // ô bẫy cho robot
+    const who = name.value.trim().replace(/\s+/g, " ");
+    const message = wish.value.trim();
+    if (!who) return invalid(name, "Bạn nhập giúp mình họ và tên nhé.");
+    if (!attend.value) return invalid(attend, "Bạn cho mình biết bạn có đến được không nhé.");
+    if (attend.value === RSVP_YES && !guests.value) return invalid(guests, "Bạn chọn giúp mình số người tham dự nhé.");
+
+    submit.disabled = true;
+    say("Đang gửi…");
+    try {
+      await sendRsvp({
+        name: side.value ? `${who} (${side.value})` : who,
+        attend: attend.value,
+        guests: attend.value === RSVP_YES ? guests.value : "0",
+        wish: message
+      });
+      say("Cảm ơn bạn! Xác nhận và lời nhắn của bạn đã được gửi tới cô dâu chú rể ♥", "ok");
+      if (message) addWish({ name: who, message });
+      form.reset();
+      guests.disabled = false;
+    } catch (err) {
+      say(`Chưa gửi được, bạn kiểm tra mạng rồi thử lại giúp mình nhé.<br>Hoặc <a href="${CONFIG.googleFormUrl}" target="_blank" rel="noopener">mở form dự phòng</a>.`, "error");
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+// Gửi thẳng vào Google Form. Google không cho đọc kết quả trả về từ trang khác (no-cors),
+// nên chỉ báo lỗi khi không gửi đi được (mất mạng...)
+async function sendRsvp(data){
+  const url = CONFIG.googleFormUrl.replace(/\/viewform.*$/, "/formResponse");
+  const f = CONFIG.rsvpEntries;
+  const body = new URLSearchParams();
+  body.set(f.name, data.name);
+  body.set(f.attend, data.attend);
+  body.set(f.guests, data.guests);
+  body.set(f.wish, data.wish);
+  await fetch(url, { method: "POST", mode: "no-cors", body });
+}
+
+/* ---------- Danh sách lời chúc ---------- */
+const WISH_COLORS = [["#a91e2c","#d4566c"], ["#c9506a","#ee93a6"], ["#8c1822","#c4465a"], ["#b5486a","#e08aa3"], ["#9a3350","#d77a91"]];
+function wishDate(d = new Date()){
+  return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
+
+const WISHES_VISIBLE = 5; // quá số này thì danh sách có thanh kéo lên xuống
+
+// Chiều cao vừa đủ cho 5 lời chúc đầu; ít hơn thì hiện hết
+function fitWishes(){
+  const list = document.getElementById("wishesList");
+  const more = document.getElementById("wishesMore");
+  const cards = list.querySelectorAll(".wish");
+  // Tối đa 85% chiều cao màn hình; có hơn 5 lời chúc thì thấp hơn nữa, vừa đủ 5 lời đầu
+  let limit = Math.round(window.innerHeight * 0.85);
+  list.style.maxHeight = "";
+  if (cards.length > WISHES_VISIBLE){
+    const cs = getComputedStyle(list);
+    const last = cards[WISHES_VISIBLE - 1];
+    const span = last.offsetTop + last.offsetHeight - cards[0].offsetTop;
+    limit = Math.min(limit, span + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom));
   }
+  list.style.maxHeight = limit + "px";
+  updateWishesMore();
+}
+
+// Gợi ý "kéo xuống" chỉ hiện khi còn lời chúc phía dưới
+function updateWishesMore(){
+  const list = document.getElementById("wishesList");
+  const more = document.getElementById("wishesMore");
+  const scrollable = list.scrollHeight > list.clientHeight + 4;
+  more.hidden = !scrollable || list.scrollTop + list.clientHeight >= list.scrollHeight - 6;
+}
+
+function renderWishes(animate){
+  const list = document.getElementById("wishesList");
+  const count = document.getElementById("wishesCount");
+  list.textContent = "";
+  count.hidden = !wishState.items.length;
+  const note = text => { const li = document.createElement("li"); li.className = "wishes-note"; li.textContent = text; list.appendChild(li); };
+  if (!wishState.items.length){
+    note(!wishState.loaded ? "Đang tải lời chúc…"
+      : wishState.failed ? "Chưa tải được các lời chúc, bạn thử tải lại trang nhé."
+      : "Hãy là người đầu tiên gửi lời chúc đến cô dâu chú rể nhé!");
+    return;
+  }
+  count.innerHTML = `<span><b>${wishState.items.length}</b> lời chúc yêu thương</span>`;
+  wishState.items.forEach((w, i) => {
+    const li = document.createElement("li");
+    li.className = "wish" + (w.fresh ? " fresh" : "") + (animate && !w.fresh ? " enter" : "");
+    li.style.setProperty("--i", Math.min(i, 8));
+    const sum = Array.from(w.name).reduce((s, ch) => s + ch.codePointAt(0), 0);
+    const [c1, c2] = WISH_COLORS[sum % WISH_COLORS.length];
+    li.style.setProperty("--c1", c1);
+    li.style.setProperty("--c2", c2);
+
+    const avatar = document.createElement("span");
+    avatar.className = "wish-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    const first = Array.from(w.name.trim())[0] || "♥";
+    avatar.textContent = first.toLocaleUpperCase("vi");
+
+    const main = document.createElement("div");
+    main.className = "wish-main";
+    const head = document.createElement("div");
+    head.className = "wish-head";
+    const b = document.createElement("b");
+    b.textContent = w.name;
+    head.appendChild(b);
+    if (w.date){
+      const t = document.createElement("time");
+      t.textContent = w.date;
+      head.appendChild(t);
+    }
+    const p = document.createElement("p");
+    p.textContent = w.message;
+    main.append(head, p);
+    li.append(avatar, main);
+    list.appendChild(li);
+  });
+  fitWishes();
+}
+
+// Lời chúc vừa gửi hiện ngay ở đầu danh sách (Google Trang tính cập nhật chậm vài phút)
+function addWish(w){
+  wishState.items.unshift({ ...w, date: wishDate(), fresh: true });
+  wishState.loaded = true;
+  renderWishes();
+  document.getElementById("wishesList").scrollTop = 0;
+}
+
+async function loadWishes(){
+  renderWishes();
+  document.getElementById("wishesList").addEventListener("scroll", updateWishesMore, { passive: true });
+  window.addEventListener("resize", fitWishes);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWishes);
+  const id = (CONFIG.wishesSheetId || "").trim();
+  if (!id){ wishState.loaded = true; renderWishes(); return; }
+  try {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:json&headers=1`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    const data = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    if (data.status !== "ok") throw new Error("Trang tính không đọc được");
+    const labels = data.table.cols.map(c => (c.label || "").trim().toLowerCase());
+    let iName = labels.findIndex(l => l.includes("họ và tên"));
+    let iWish = labels.findIndex(l => l.includes("lời chúc") || l.includes("lời nhắn"));
+    if (iName < 0) iName = 1;
+    if (iWish < 0) iWish = 4;
+    let iTime = data.table.cols.findIndex(c => c.type === "datetime");
+    if (iTime < 0) iTime = 0;
+    const when = row => {
+      const c = row.c && row.c[iTime];
+      const m = c && String(c.f || "").match(/^\d{1,2}\/\d{1,2}\/\d{4}/);
+      return m ? m[0].split("/").map((x, k) => k < 2 ? x.padStart(2, "0") : x).join("/") : "";
+    };
+    const cell = (row, i) => { const c = row.c && row.c[i]; return c && c.v != null ? String(c.v).trim() : ""; };
+    const loaded = data.table.rows
+      .map(row => ({ name: cell(row, iName).replace(SIDE_TAG, "").trim(), message: cell(row, iWish), date: when(row) }))
+      .filter(w => w.name && w.message)
+      .reverse() // mới nhất lên đầu
+      .slice(0, 150)
+      .map(w => ({ name: w.name.slice(0, 80), message: w.message.slice(0, 600), date: w.date }));
+    wishState.items = wishState.items.concat(loaded);
+  } catch (err) {
+    wishState.failed = true;
+  }
+  wishState.loaded = true;
+  renderWishes(true);
+}
+
+/* ---------- Mừng cưới (mã QR) ---------- */
+function setupGift(){
+  const modal = document.getElementById("giftModal");
+  const g = CONFIG.gift;
+  modal.innerHTML = `
+    <div class="gift-card">
+      <button type="button" id="giftClose" aria-label="Đóng">×</button>
+      <img class="gift-photo" src="${g.photo}" alt="" loading="lazy">
+      <div class="gift-body">
+        <p class="gift-title">Gửi quà mừng cưới</p>
+        <p class="gift-note">Sự hiện diện của bạn đã là món quà lớn nhất. Nếu muốn gửi thêm lời chúc mừng, bạn có thể quét mã QR bên dưới ♥</p>
+        <div class="gift-qr"><img src="${g.qrImage}" alt="Mã QR chuyển khoản mừng cưới: ${g.accountName}, ${g.accountNumber}, ${g.bank}"></div>
+        <button type="button" class="btn btn-outline" id="giftCopy">Sao chép số tài khoản</button>
+      </div>
+    </div>`;
+  const open = document.getElementById("giftOpen");
+  const close = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove("locked");
+    open.focus();
+  };
+  open.addEventListener("click", () => {
+    modal.hidden = false;
+    document.documentElement.classList.add("locked");
+    document.getElementById("giftClose").focus();
+  });
+  document.getElementById("giftClose").addEventListener("click", close);
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+  const copy = document.getElementById("giftCopy");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(g.accountNumber);
+    } catch (err) {
+      const t = document.createElement("textarea");
+      t.value = g.accountNumber;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    copy.textContent = "Đã sao chép ✓";
+    setTimeout(() => { copy.textContent = "Sao chép số tài khoản"; }, 2200);
+  });
 }
 
 /* ---------- Countdown ---------- */
@@ -1237,7 +1957,7 @@ function startStarfield(){
   const ctx = canvas.getContext("2d");
   // Máy tắt hiệu ứng chuyển động: sao vẫn rơi nhưng ít hơn, chậm hơn và không xoay
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const colors = ["#b8955a", "#d2ad68", "#c79a4b"];
+  const colors = ["#d98aa0", "#c95a75", "#eaa7b8"];
   let w = 0, h = 0, stars = [], last = performance.now();
 
   // Vẽ sẵn mỗi loại sao một lần rồi dán lại cho nhẹ máy
@@ -1317,6 +2037,102 @@ function startStarfield(){
   requestAnimationFrame(frame);
 }
 
+/* ---------- Trái tim rơi ---------- */
+// Trả về hàm bắt đầu; được gọi khi khách mở thiệp
+function setupHearts(){
+  const canvas = document.getElementById("hearts-canvas");
+  const ctx = canvas.getContext("2d");
+  // Máy tắt hiệu ứng chuyển động: tim vẫn rơi nhưng ít hơn, chậm hơn và không lắc
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const colors = ["#a91e2c", "#c42a45", "#d94a63", "#ec7a90", "#f4a3b4"];
+  let w = 0, h = 0, hearts = [], last = 0, began = 0, started = false;
+
+  // Vẽ sẵn mỗi màu một trái tim rồi dán lại cho nhẹ máy
+  function makeSprite(color){
+    const size = 96, sprite = document.createElement("canvas");
+    sprite.width = sprite.height = size;
+    const g = sprite.getContext("2d");
+    g.translate(size/2, size/2 + 6);
+    g.beginPath();
+    g.moveTo(0, 36);
+    g.bezierCurveTo(-62, -4, -36, -52, 0, -22);
+    g.bezierCurveTo(36, -52, 62, -4, 0, 36);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    // Vệt sáng nhỏ ở thùy trái cho có khối
+    const shine = g.createRadialGradient(-20, -22, 1, -20, -22, 26);
+    shine.addColorStop(0, "rgba(255,255,255,0.55)");
+    shine.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = shine;
+    g.fill();
+    return sprite;
+  }
+  const sprites = colors.map(makeSprite);
+
+  function makeHeart(y){
+    const size = 12 + Math.random()**1.6 * 20; // phần lớn nhỏ, thỉnh thoảng có trái lớn
+    return {
+      x: Math.random()*w,
+      y,
+      size,
+      sprite: sprites[Math.floor(Math.random()*sprites.length)],
+      speed: (34 + size*1.7) * (0.8 + Math.random()*0.4), // px mỗi giây, tim lớn rơi nhanh hơn
+      sway: 10 + Math.random()*24,
+      swaySpeed: 0.7 + Math.random()*0.7,
+      phase: Math.random()*Math.PI*2,
+      tilt: 0.2 + Math.random()*0.3,
+      alpha: 0.55 + Math.random()*0.35
+    };
+  }
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const widthChanged = window.innerWidth !== w;
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w*dpr;
+    canvas.height = h*dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (widthChanged){
+      const count = Math.round(Math.min(32, Math.max(16, w*h/32000)) * (calm ? 0.8 : 1));
+      // Xếp sẵn phía trên màn hình để tim rơi vào lần lượt, không ào ra cùng lúc
+      hearts = Array.from({ length: count }, () => makeHeart(h*0.05 - Math.random()*h*0.85));
+    }
+  }
+
+  function frame(now){
+    const dt = Math.min(Math.max(now - last, 0)/1000, 0.05);
+    last = now;
+    const pace = calm ? 0.75 : 1;
+    const fade = Math.min(1, (now - began)/1500); // mới mở thiệp thì tim hiện dần, không bật ra đột ngột
+    ctx.clearRect(0, 0, w, h);
+    for (let i=0;i<hearts.length;i++){
+      let heart = hearts[i];
+      heart.y += heart.speed*pace*dt;
+      if (heart.y > h + heart.size) heart = hearts[i] = makeHeart(-heart.size);
+      heart.phase += dt*heart.swaySpeed*pace;
+      const sway = Math.sin(heart.phase);
+      ctx.save();
+      ctx.globalAlpha = heart.alpha*fade;
+      ctx.translate(heart.x + sway*heart.sway, heart.y);
+      if (!calm) ctx.rotate(Math.cos(heart.phase)*heart.tilt);
+      ctx.drawImage(heart.sprite, -heart.size/2, -heart.size/2, heart.size, heart.size);
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  return function start(){
+    if (started) return;
+    started = true;
+    last = began = performance.now();
+    requestAnimationFrame(frame);
+  };
+}
+
 /* ---------- Music ---------- */
 function formatTime(sec){
   if (!Number.isFinite(sec)) return "0:00";
@@ -1375,11 +2191,14 @@ function setupMusic(){
 /* ---------- Hiệu ứng cho từng phần ---------- */
 // [phần tử, kiểu chuyển động] — muốn đổi kiểu của phần nào thì sửa ở đây
 const EFFECTS = [
-  [".hero .greeting", "down"],
+  [".hero .invite-title", "zoom"],
+  [".hero .greeting", "up"],
   [".hero .names", "up"],
   [".hero-photo", "zoom"],
   [".divider", "line"],
   ["#invitation .section-title", "up"],
+  [".section-sub", "up"],
+  [".section-script", "up"],
   ["#storyText", "up"],
   ["#countdown .unit", "zoom"],
   [".families-card", "up"],
@@ -1388,8 +2207,10 @@ const EFFECTS = [
   [".families .fam:last-child", "right"],
   [".event-card:first-child", "left"],
   [".event-card:last-child", "right"],
+  [".wishes", "up"],
   [".rsvp-box", "up"],
-  ["footer > span", "up"]
+  ["footer > p", "up"],
+  ["footer .monogram", "zoom"]
 ];
 
 // Ẩn sẵn các phần, trả về hàm bắt đầu theo dõi (gọi khi thiệp đã mở)
@@ -1420,10 +2241,12 @@ function setupGate(){
   const gate = document.getElementById("gate");
   const invitation = document.getElementById("invitation");
   const startEffects = setupEffects();
+  const startHearts = setupHearts();
   document.getElementById("openInviteBtn").addEventListener("click", () => {
     gate.classList.add("hidden");
     invitation.classList.add("shown");
     document.documentElement.classList.remove("locked");
+    setTimeout(startHearts, 700); // tim bắt đầu rơi ngay khi cửa mở
     setTimeout(startEffects, 500); // chờ cửa hé ra rồi mới chạy hiệu ứng đầu trang
     // Trình duyệt chỉ cho phát nhạc sau khi khách chạm vào trang
     if (CONFIG.musicUrl) document.getElementById("bgMusic").play().catch(() => {});
@@ -1432,12 +2255,14 @@ function setupGate(){
 
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  buildGreeting();
+  buildGateDate();
   buildStory();
   buildEvents();
   buildFamilies();
   buildAlbum();
   buildRsvp();
+  setupGift();
+  loadWishes();
   startCountdown();
   startStarfield();
   setupMusic();
