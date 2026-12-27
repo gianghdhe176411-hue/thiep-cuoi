@@ -219,38 +219,47 @@
     white-space:nowrap;
     color:#fff0f3;
   }
-  #openInviteBtn .gate-date{
-    top:calc(50% + 82px);
-    font-family:'Playfair Display',serif;
-    font-weight:600;
-    font-size:15px;
-    letter-spacing:3px;
-    color:var(--blush);
-  }
+  /* Khách mời: nằm ngay dưới dòng tên cô dâu chú rể, tên khách cỡ gần bằng tên hai bạn */
   #openInviteBtn .gate-guest{
-    top:calc(50% + 112px);
-    padding:0 24px;
+    top:calc(50% - 54px);
+    padding:0 20px;
     font-family:'Playfair Display',serif;
-    font-style:italic;
-    font-weight:500;
-    font-size:clamp(15px,4.4vw,19px);
-    line-height:1.4;
-    text-wrap:balance;
     color:#fff0f3;
   }
-  #openInviteBtn .gate-guest b{ font-style:normal; font-weight:700; color:#fff; }
-  #openInviteBtn.has-guest .gate-hint{ top:calc(50% + 164px); }
-  #openInviteBtn .gate-hint{
-    top:calc(50% + 124px);
-    font-size:13px;
-    letter-spacing:2px;
+  #openInviteBtn .gate-guest small{
+    display:block;
+    margin-bottom:2px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:4px;
     text-transform:uppercase;
-    animation:blink 2s ease-in-out infinite;
+    color:var(--blush);
   }
+  #openInviteBtn .gate-guest b{
+    display:block;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(22px,7.6vw,38px);
+    line-height:1.2;
+    text-wrap:balance;
+    color:#fff;
+  }
+  /* Có tên khách thì chữ 囍 hạ xuống để nhường chỗ */
+  #gate.has-guest .door .xi{ top:calc(50% + 92px); }
+  #openInviteBtn .gate-hint{
+    top:calc(50% + 92px);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    animation:blink 1.5s ease-in-out infinite;
+  }
+  #gate.has-guest #openInviteBtn .gate-hint{ top:calc(50% + 182px); }
 
+  /* Nhấp nháy rõ: mờ hẳn rồi sáng lên */
   @keyframes blink{
-    0%,100%{ opacity:0.55; }
-    50%{ opacity:1; }
+    0%,100%{ opacity:0.18; }
+    50%{ opacity:1; text-shadow:0 0 12px rgba(255,217,226,0.7); }
   }
 
   /* ---------- Trình phát nhạc ---------- */
@@ -426,8 +435,7 @@
   }
   /* Nét chữ Pinyon khá mảnh nên viền thêm một chút cho đậm vừa như chữ trong logo */
   .hero .names,
-  #openInviteBtn .gate-names,
-  .families .child strong{
+  #openInviteBtn .gate-names{
     -webkit-text-stroke:0.45px currentColor;
   }
   /* Chữ cái đầu của tên viết hoa to hơn để nhìn rõ là chữ hoa */
@@ -748,10 +756,10 @@
   }
   .families .child strong{
     display:block;
-    font-family:var(--script-name);
+    font-family:var(--script); /* cùng kiểu chữ với tiêu đề "Hai gia đình" */
     font-style:normal;
     font-weight:400;
-    font-size:clamp(14px,5vw,28px);
+    font-size:clamp(14px,4.9vw,26px);
     line-height:1.4;
     color:var(--blush);
     text-wrap:balance;
@@ -1499,7 +1507,6 @@
     /* Máy tắt hiệu ứng: vẫn chuyển động nhưng ngắn và nhẹ hơn, không xoay */
     :root{ --fx-rise:22px; --fx-side:28px; --fx-small:0.9; }
     [data-fx="spin"].fx-in{ animation-name:fxZoom; }
-    #openInviteBtn .gate-hint,
     .wishes-more span{ animation:none; }
     #musicPlayer.playing #musicToggle svg{ animation:none; }
     #invitation{ transition:none; }
@@ -1532,8 +1539,7 @@
     <img class="gate-logo" src="images/logo-sang.png" width="676" height="232" alt="Thìn &amp; Dương">
     <span class="gate-title">Wedding Invitation</span>
     <span class="gate-names"><span class="nm nm-l"><span class="cap">M</span>ạnh Thìn</span><svg class="amp" aria-hidden="true" focusable="false" viewBox="0 0 32 29"><path fill="currentColor" d="M16 28C6 20 1 14.5 1 9a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 5.5-5 11-15 19z"/></svg><span class="nm nm-r"><span class="cap">Á</span>nh Dương</span></span>
-    <span class="gate-date" id="gateDate">16 &amp; 17 . 01 . 2027</span>
-    <span class="gate-guest" id="gateGuest" hidden>Kính mời <b></b></span>
+    <span class="gate-guest" id="gateGuest" hidden><small>Kính mời</small><b></b></span>
     <span class="gate-hint">Chạm để mở thiệp</span>
   </button>
 </div>
@@ -1786,18 +1792,6 @@ function formatEventDate(iso){
   return { weekday: weekdays[wIndex], hour: parts.hour, minute: parts.minute, day: parts.day, month: parts.month, year: parts.year };
 }
 
-// Dòng ngày dưới tên ở cổng mở thiệp, lấy từ các lễ trong CONFIG: "16 & 17 . 01 . 2027"
-function buildGateDate(){
-  const el = document.getElementById("gateDate");
-  const dates = CONFIG.events.map(ev => formatEventDate(ev.isoDateTime))
-    .sort((a, b) => (a.year + a.month + a.day).localeCompare(b.year + b.month + b.day));
-  if (!dates.length) return;
-  const sameMonth = dates.every(d => d.month === dates[0].month && d.year === dates[0].year);
-  el.textContent = sameMonth
-    ? `${[...new Set(dates.map(d => d.day))].join(" & ")} . ${dates[0].month} . ${dates[0].year}`
-    : dates.map(d => `${d.day} . ${d.month} . ${d.year}`).join("  –  ");
-}
-
 function escapeHtml(str){
   const div = document.createElement("div");
   div.textContent = str;
@@ -1827,7 +1821,7 @@ function buildGreeting(){
 
   document.querySelector("#gateGuest b").textContent = guest;
   document.getElementById("gateGuest").hidden = false;
-  document.getElementById("openInviteBtn").classList.add("has-guest");
+  document.getElementById("gate").classList.add("has-guest");
 }
 
 function buildEvents(){
@@ -2771,7 +2765,6 @@ function setupHost(){
 
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  buildGateDate();
   buildGreeting();
   buildEvents();
   buildFamilies();
