@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tạo link mời khách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#fff7fa; --bg-2:#fdeef4; --wine:#7f1822; --crimson:#a91e2c; --crimson-deep:#8c1822;
+    --line:#d28a9c; --rose:#9a4552; --text:#3f2a2f; --text-soft:#7a5b63;
+    --card-border:rgba(201,115,138,0.38);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-variant-numeric:lining-nums;
+    color:var(--text);
+    background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  }
+  main{ max-width:640px; margin:0 auto; padding:36px 18px 60px; }
+  h1{
+    margin:0 0 4px;
+    text-align:center;
+    font-family:'Great Vibes',cursive;
+    font-weight:400;
+    font-size:clamp(38px,10vw,52px);
+    color:var(--crimson);
+  }
+  .lead{ margin:0 0 24px; text-align:center; font-size:14.5px; line-height:1.7; color:var(--text-soft); }
+  .card{
+    margin-bottom:18px;
+    padding:20px 18px;
+    background:rgba(255,255,255,0.8);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(160,60,85,0.10);
+  }
+  label{ display:block; margin-bottom:6px; font-weight:600; font-size:14.5px; color:var(--crimson-deep); }
+  .hint{ margin:6px 2px 0; font-size:12.5px; line-height:1.6; color:var(--text-soft); }
+  textarea, input[type=text]{
+    display:block;
+    width:100%;
+    padding:12px 14px;
+    font:inherit;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
+    background:#fff;
+    border:1.5px solid var(--crimson);
+    border-radius:14px;
+    outline:none;
+  }
+  textarea:focus, input[type=text]:focus{ box-shadow:0 0 0 3px rgba(169,30,44,0.16); }
+  textarea{ resize:vertical; min-height:130px; }
+  .field + .field{ margin-top:16px; }
+  button, .btn{
+    display:inline-block;
+    padding:10px 16px;
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    color:var(--crimson);
+    background:transparent;
+    border:1.5px solid var(--crimson);
+    border-radius:999px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background 0.2s, color 0.2s;
+  }
+  button:hover, .btn:hover{ background:var(--crimson); color:#fff0f3; }
+  button.main{ color:#fff0f3; background:var(--crimson-deep); border-color:var(--crimson-deep); padding:13px 26px; font-size:15px; }
+  button.main:hover{ background:var(--wine); }
+  .bar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+  .count{ margin:0 0 12px; font-size:14px; color:var(--text-soft); }
+  ul{ list-style:none; margin:0; padding:0; }
+  li{ padding:14px 0; border-bottom:1px solid rgba(201,115,138,0.28); }
+  li:last-child{ border-bottom:none; }
+  .who{ font-family:'Playfair Display',serif; font-weight:700; font-size:17px; color:var(--crimson-deep); overflow-wrap:anywhere; }
+  .url{ margin:4px 0 10px; font-size:12.5px; line-height:1.5; color:var(--text-soft); overflow-wrap:anywhere; user-select:all; }
+  .acts{ display:flex; flex-wrap:wrap; gap:8px; }
+  .acts button, .acts .btn{ padding:8px 14px; font-size:13px; }
+  .empty{ padding:18px 4px; text-align:center; font-size:14.5px; color:var(--text-soft); }
+  .done{ background:var(--crimson); color:#fff0f3 !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tạo link mời khách</h1>
+  <p class="lead">Nhập tên khách mời, mỗi người một dòng. Mỗi khách sẽ có một link riêng, khi mở link thì thiệp hiện đúng tên khách đó.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="names">Tên khách mời</label>
+      <textarea id="names" placeholder="Anh Nam&#10;Chị Lan&#10;Gia đình cô Hoa&#10;Bạn Minh Anh" spellcheck="false"></textarea>
+      <p class="hint">Gõ tên như muốn hiện trong thiệp, ví dụ "Anh Nam", "Gia đình cô Lan". Danh sách được lưu lại trên máy này, lần sau mở lại vẫn còn.</p>
+    </div>
+    <div class="field">
+      <label for="msg">Lời nhắn kèm theo khi gửi</label>
+      <textarea id="msg" style="min-height:96px"></textarea>
+      <p class="hint">Dùng <b>{ten}</b> cho tên khách và <b>{link}</b> cho đường link. Bấm "Sao chép lời mời" ở từng khách để lấy câu này, rồi dán vào Zalo hay Messenger.</p>
+    </div>
+    <div class="field">
+      <label for="base">Địa chỉ trang thiệp</label>
+      <input type="text" id="base" spellcheck="false" autocomplete="off">
+      <p class="hint">Tự điền sẵn, thường không cần sửa.</p>
+    </div>
+    <div class="bar"><button type="button" class="main" id="make">Tạo link</button></div>
+  </div>
+
+  <div class="card" id="results" hidden>
+    <p class="count" id="count"></p>
+    <ul id="list"></ul>
+    <div class="bar"><button type="button" id="copyAll">Sao chép tất cả (tên và link)</button></div>
+  </div>
+</main>
+
+<script>
+const LIVE_URL = "https://gianghdhe176411-hue.github.io/thiep-cuoi/Thiep/";
+const DEFAULT_MSG = "Trân trọng kính mời {ten} tới dự lễ cưới của Mạnh Thìn & Ánh Dương. Mời bạn xem thiệp mời tại: {link}";
+const $ = id => document.getElementById(id);
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+// Địa chỉ trang thiệp: cùng thư mục với trang này; mở bằng file trên máy thì dùng địa chỉ thật trên mạng
+$("base").value = /^https?:$/.test(location.protocol) ? new URL("./", location.href).href : LIVE_URL;
+$("names").value = store.get("moi.names") || "";
+$("msg").value = store.get("moi.msg") || DEFAULT_MSG;
+
+function parseNames(){
+  const seen = new Set();
+  return $("names").value.split(/\r?\n/)
+    .map(s => s.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60))
+    .filter(s => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase()))
+    .slice(0, 300);
+}
+
+function linkFor(name){
+  let base = $("base").value.trim() || LIVE_URL;
+  if (!/[/?#]$/.test(base) && !/\.html?$/i.test(base)) base += "/";
+  const url = new URL(base, location.href);
+  // Khoảng trắng đổi thành "_" cho link gọn; thiệp sẽ đổi ngược lại
+  url.searchParams.set("khach", name.replace(/ /g, "_"));
+  return url.href;
+}
+
+async function copy(text, btn){
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const t = document.createElement("textarea");
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = "Đã sao chép ✓";
+  btn.classList.add("done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+}
+
+function render(){
+  store.set("moi.names", $("names").value);
+  store.set("moi.msg", $("msg").value);
+  const names = parseNames();
+  const list = $("list");
+  list.textContent = "";
+  $("results").hidden = false;
+  $("copyAll").hidden = !names.length;
+  if (!names.length){
+    $("count").textContent = "";
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "Chưa có tên nào. Hãy nhập tên khách mời ở trên.";
+    list.appendChild(li);
+    return;
+  }
+  $("count").textContent = names.length + " khách mời";
+  names.forEach(name => {
+    const url = linkFor(name);
+    const li = document.createElement("li");
+    const who = document.createElement("div");
+    who.className = "who";
+    who.textContent = name;
+    const u = document.createElement("div");
+    u.className = "url";
+    u.textContent = decodeURI(url);
+    const acts = document.createElement("div");
+    acts.className = "acts";
+    const b1 = document.createElement("button");
+    b1.type = "button";
+    b1.textContent = "Sao chép link";
+    b1.addEventListener("click", () => copy(url, b1));
+    const b2 = document.createElement("button");
+    b2.type = "button";
+    b2.textContent = "Sao chép lời mời";
+    b2.addEventListener("click", () => copy(($("msg").value || DEFAULT_MSG).split("{ten}").join(name).split("{link}").join(url), b2));
+    const a = document.createElement("a");
+    a.className = "btn";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Xem thử";
+    acts.append(b1, b2, a);
+    li.append(who, u, acts);
+    list.appendChild(li);
+  });
+}
+
+$("make").addEventListener("click", render);
+$("copyAll").addEventListener("click", e => copy(parseNames().map(n => n + ": " + linkFor(n)).join("\n"), e.currentTarget));
+$("names").addEventListener("input", render);
+$("msg").addEventListener("input", () => store.set("moi.msg", $("msg").value));
+$("base").addEventListener("input", render);
+if ($("names").value.trim()) render();
+</script>
+</body>
+</html>
