@@ -1114,15 +1114,39 @@
     line-height:1.65;
     color:var(--text-soft);
   }
+  /* Chọn mã của chú rể hoặc cô dâu */
+  .gift-tabs{
+    display:inline-flex;
+    margin:0 auto 14px;
+    padding:3px;
+    background:#fff;
+    border:1.5px solid var(--crimson);
+    border-radius:999px;
+  }
+  .gift-tabs button{
+    padding:8px 22px;
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    color:var(--crimson);
+    background:transparent;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .gift-tabs button[aria-selected="true"]{ color:#fff0f3; background:var(--crimson-deep); }
   .gift-qr{
+    box-sizing:border-box;
     width:min(100%,230px);
+    aspect-ratio:358/506; /* khung cao bằng mã cao nhất nên đổi qua lại không bị giật */
     margin:0 auto 14px;
     padding:6px;
     background:#fff;
     border:1.5px solid var(--crimson);
     border-radius:16px;
   }
-  .gift-qr img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .gift-qr img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:10px; }
   .gift-body .btn{ padding:12px 20px; font-size:14px; }
 
   /* ---------- Chế độ chủ thiệp: tạo link mời riêng cho từng khách (chỉ hiện khi mở thiệp bằng ?chu=1) ---------- */
@@ -1722,13 +1746,25 @@ const CONFIG = {
   // Link dạng https://docs.google.com/spreadsheets/d/<ID>/edit  -> dán phần <ID> vào đây.
   // Trang tính phải để chế độ "Bất kỳ ai có đường liên kết đều xem được". Để trống thì chưa hiện lời chúc của khách.
   wishesSheetId: "1qicjI14jvpXOoeRC9Vy7penCrGxyJYEL3UciExStZ4M",
-  // Mã QR mừng cưới
+  // Mã QR mừng cưới: mỗi người một tài khoản, khách chọn "Chú rể" hoặc "Cô dâu" trong cửa sổ gửi quà
   gift: {
-    qrImage: "images/qr-mung-cuoi.png",
     photo: "images/album/01.jpg",
-    accountName: "VU ANH DUONG",
-    accountNumber: "8003205238421",
-    bank: "Agribank – Chi nhánh Tây Quảng Ninh"
+    accounts: [
+      {
+        who: "Chú rể",
+        qrImage: "images/qr-chu-re.png",
+        accountName: "NGUYEN MANH THIN",
+        accountNumber: "8857753262",
+        bank: "BIDV – Ngân hàng TMCP Đầu tư và Phát triển Việt Nam"
+      },
+      {
+        who: "Cô dâu",
+        qrImage: "images/qr-mung-cuoi.png",
+        accountName: "VU ANH DUONG",
+        accountNumber: "8003205238421",
+        bank: "Agribank – Chi nhánh Tây Quảng Ninh"
+      }
+    ]
   }
 };
 /* ========================= HẾT PHẦN CẤU HÌNH ========================= */
@@ -2175,6 +2211,8 @@ async function loadWishes(){
 function setupGift(){
   const modal = document.getElementById("giftModal");
   const g = CONFIG.gift;
+  const accounts = g.accounts;
+  let current = 0;
   modal.innerHTML = `
     <div class="gift-card">
       <button type="button" id="giftClose" aria-label="Đóng">×</button>
@@ -2182,7 +2220,12 @@ function setupGift(){
       <div class="gift-body">
         <p class="gift-title">Gửi quà mừng cưới</p>
         <p class="gift-note">Sự hiện diện của bạn đã là món quà lớn nhất. Nếu muốn gửi thêm lời chúc mừng, bạn có thể quét mã QR bên dưới ♥</p>
-        <div class="gift-qr"><img src="${g.qrImage}" alt="Mã QR chuyển khoản mừng cưới: ${g.accountName}, ${g.accountNumber}, ${g.bank}"></div>
+        <div class="gift-tabs" role="tablist" aria-label="Chọn người nhận quà mừng">
+          ${accounts.map((a, i) => `<button type="button" role="tab" id="giftTab${i}" aria-selected="${i === current}" aria-controls="giftQr">${a.who}</button>`).join("")}
+        </div>
+        <div class="gift-qr" id="giftQr" role="tabpanel">
+          ${accounts.map((a, i) => `<img src="${a.qrImage}" alt="Mã QR chuyển khoản mừng cưới ${a.who}: ${a.accountName}, ${a.accountNumber}, ${a.bank}"${i === current ? "" : " hidden"}>`).join("")}
+        </div>
         <button type="button" class="btn btn-outline" id="giftCopy">Sao chép số tài khoản</button>
       </div>
     </div>`;
@@ -2202,13 +2245,22 @@ function setupGift(){
   modal.addEventListener("click", e => { if (e.target === modal) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 
+  const tabs = [...modal.querySelectorAll(".gift-tabs button")];
+  const qrImgs = [...modal.querySelectorAll(".gift-qr img")];
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+    current = i;
+    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+    qrImgs.forEach((img, j) => { img.hidden = j !== i; });
+  }));
+
   const copy = document.getElementById("giftCopy");
   copy.addEventListener("click", async () => {
+    const number = accounts[current].accountNumber; // số tài khoản của người đang chọn
     try {
-      await navigator.clipboard.writeText(g.accountNumber);
+      await navigator.clipboard.writeText(number);
     } catch (err) {
       const t = document.createElement("textarea");
-      t.value = g.accountNumber;
+      t.value = number;
       document.body.appendChild(t);
       t.select();
       document.execCommand("copy");
