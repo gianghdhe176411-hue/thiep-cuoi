@@ -92,13 +92,23 @@
 <body>
 <main>
   <h1>Tạo link mời khách</h1>
-  <p class="lead">Nhập tên khách mời, mỗi người một dòng. Mỗi khách sẽ có một link riêng, khi mở link thì thiệp hiện đúng tên khách đó.</p>
+  <p class="lead">Trang này dành riêng cho chủ thiệp. Có hai loại link: <b>link chung</b> gửi cho tất cả mọi người, và <b>link riêng</b> cho từng khách, mở ra thiệp hiện đúng tên khách đó.</p>
+
+  <div class="card">
+    <label>1. Link thiệp chung, gửi cho tất cả mọi người</label>
+    <div class="url" id="generalUrl"></div>
+    <div class="acts">
+      <button type="button" id="copyGeneral">Sao chép link chung</button>
+      <a class="btn" id="openGeneral" target="_blank" rel="noopener">Xem thử</a>
+    </div>
+    <p class="hint">Mở ra thiệp mời chung, không có tên khách. Người nhận không thấy trang tạo link này.</p>
+  </div>
 
   <div class="card">
     <div class="field">
-      <label for="names">Tên khách mời</label>
+      <label for="names">2. Link riêng cho từng khách: nhập tên khách mời</label>
       <textarea id="names" placeholder="Anh Nam&#10;Chị Lan&#10;Gia đình cô Hoa&#10;Bạn Minh Anh" spellcheck="false"></textarea>
-      <p class="hint">Gõ tên như muốn hiện trong thiệp, ví dụ "Anh Nam", "Gia đình cô Lan". Danh sách được lưu lại trên máy này, lần sau mở lại vẫn còn.</p>
+      <p class="hint">Mỗi người một dòng. Gõ tên như muốn hiện trong thiệp, ví dụ "Anh Nam", "Gia đình cô Lan". Danh sách được lưu lại trên máy này, lần sau mở lại vẫn còn.</p>
     </div>
     <div class="field">
       <label for="msg">Lời nhắn kèm theo khi gửi</label>
@@ -122,7 +132,7 @@
 
 <script>
 const LIVE_URL = "https://gianghdhe176411-hue.github.io/thiep-cuoi/Thiep/";
-const DEFAULT_MSG = "Trân trọng kính mời {ten} tới dự lễ cưới của Mạnh Thìn & Ánh Dương. Mời bạn xem thiệp mời tại: {link}";
+const DEFAULT_MSG = "Trân trọng kính mời {ten} tới dự lễ cưới của Ánh Dương & Mạnh Thìn. Mời bạn xem thiệp mời tại: {link}";
 const $ = id => document.getElementById(id);
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -132,6 +142,9 @@ const store = {
 // Địa chỉ trang thiệp: cùng thư mục với trang này; mở bằng file trên máy thì dùng địa chỉ thật trên mạng
 $("base").value = /^https?:$/.test(location.protocol) ? new URL("./", location.href).href : LIVE_URL;
 $("names").value = store.get("moi.names") || "";
+// Câu mời cũ (tên chú rể đứng trước) đã lưu trên máy thì đổi sang câu mới
+const OLD_MSG = "Trân trọng kính mời {ten} tới dự lễ cưới của Mạnh Thìn & Ánh Dương. Mời bạn xem thiệp mời tại: {link}";
+if (store.get("moi.msg") === OLD_MSG) store.set("moi.msg", DEFAULT_MSG);
 $("msg").value = store.get("moi.msg") || DEFAULT_MSG;
 
 function parseNames(){
@@ -142,13 +155,29 @@ function parseNames(){
     .slice(0, 300);
 }
 
-function linkFor(name){
+function baseUrl(){
   let base = $("base").value.trim() || LIVE_URL;
   if (!/[/?#]$/.test(base) && !/\.html?$/i.test(base)) base += "/";
   const url = new URL(base, location.href);
+  url.search = "";
+  url.hash = "";
+  return url;
+}
+
+// Link chung: không có tên khách
+function generalLink(){ return baseUrl().href; }
+
+function linkFor(name){
+  const url = baseUrl();
   // Khoảng trắng đổi thành "_" cho link gọn; thiệp sẽ đổi ngược lại
   url.searchParams.set("khach", name.replace(/ /g, "_"));
   return url.href;
+}
+
+function showGeneral(){
+  const url = generalLink();
+  $("generalUrl").textContent = url;
+  $("openGeneral").href = url;
 }
 
 async function copy(text, btn){
@@ -210,17 +239,27 @@ function render(){
     a.target = "_blank";
     a.rel = "noopener";
     a.textContent = "Xem thử";
-    acts.append(b1, b2, a);
+    acts.append(b1, b2);
+    if (navigator.share){
+      const b3 = document.createElement("button");
+      b3.type = "button";
+      b3.textContent = "Chia sẻ";
+      b3.addEventListener("click", () => navigator.share({ title: "Thiệp mời cưới", text: ($("msg").value || DEFAULT_MSG).split("{ten}").join(name).split("{link}").join(url) }).catch(() => {}));
+      acts.append(b3);
+    }
+    acts.append(a);
     li.append(who, u, acts);
     list.appendChild(li);
   });
 }
 
 $("make").addEventListener("click", render);
+$("copyGeneral").addEventListener("click", e => copy(generalLink(), e.currentTarget));
 $("copyAll").addEventListener("click", e => copy(parseNames().map(n => n + ": " + linkFor(n)).join("\n"), e.currentTarget));
 $("names").addEventListener("input", render);
 $("msg").addEventListener("input", () => store.set("moi.msg", $("msg").value));
-$("base").addEventListener("input", render);
+$("base").addEventListener("input", () => { showGeneral(); render(); });
+showGeneral();
 if ($("names").value.trim()) render();
 </script>
 </body>
